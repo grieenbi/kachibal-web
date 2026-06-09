@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="까치발 — 릴레이 에세이" />
+  <meta property="og:description" content="누군가의 문장 끝에서 내 이야기가 시작됩니다." />
+  <meta property="og:image" content="https://grieenbi.github.io/kachibal-privacy/og-image.png" />
+  <title>까치발 — 발자국 읽기</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+      background: #FAF8F3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+    }
+    /* 헤더 */
+    .header {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .app-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2C1810;
+      letter-spacing: -0.5px;
+    }
+    .badge {
+      background: #F56840;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    /* 카드 */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #E8E0D5;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+    /* 부스러기 영역 */
+    .crumb-section {
+      background: #F5F0E8;
+      padding: 20px 24px;
+      border-bottom: 1px solid #E8E0D5;
+    }
+    .crumb-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8B6B4A;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .crumb-text {
+      font-size: 15px;
+      font-style: italic;
+      color: #2C1810;
+      line-height: 1.7;
+    }
+    /* 에세이 영역 */
+    .essay-section { padding: 24px; }
+    .essay-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8B6B4A;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .essay-content {
+      font-size: 17px;
+      color: #2C1810;
+      line-height: 1.85;
+      word-break: keep-all;
+      margin-bottom: 20px;
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .author-name {
+      font-size: 13px;
+      color: #8B6B4A;
+      font-style: italic;
+    }
+    .likes-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #C4622D;
+      font-weight: 600;
+    }
+    /* 앱 유도 섹션 */
+    .cta-card {
+      width: 100%;
+      max-width: 480px;
+      background: #1E2748;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .cta-title {
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+    .cta-sub {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .btn-store {
+      display: block;
+      background: #F56840;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      transition: opacity 0.15s;
+    }
+    .btn-store:active { opacity: 0.85; }
+    .btn-open {
+      display: block;
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .btn-open:active { opacity: 0.7; }
+    /* 로딩 / 에러 */
+    .state-box {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .state-icon { font-size: 40px; margin-bottom: 16px; }
+    .state-title { font-size: 17px; font-weight: 700; color: #2C1810; margin-bottom: 8px; }
+    .state-sub { font-size: 14px; color: #8B6B4A; line-height: 1.6; }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid #E8E0D5;
+      border-top-color: #C4622D;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* 푸터 */
+    .footer {
+      font-size: 11px;
+      color: #B0A090;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="app-name">까치발</div>
+    <div class="badge">릴레이 에세이</div>
+  </div>
+
+  <!-- 로딩 -->
+  <div class="state-box" id="loading">
+    <div class="spinner"></div>
+    <div class="state-title">발자국을 불러오는 중...</div>
+  </div>
+
+  <!-- 에러 -->
+  <div class="state-box" id="error" style="display:none;">
+    <div class="state-icon">😶</div>
+    <div class="state-title">발자국을 찾을 수 없어요</div>
+    <div class="state-sub">삭제되었거나 잘못된 링크예요.<br>까치발 앱에서 더 많은 이야기를 만나보세요.</div>
+  </div>
+
+  <!-- 본문 -->
+  <div id="content" style="display:none; width:100%; max-width:480px; display:none; flex-direction:column; align-items:center;">
+    <div class="card">
+      <div class="crumb-section">
+        <div class="crumb-label">이번주 부스러기</div>
+        <div class="crumb-text" id="crumb-text">"..."</div>
+      </div>
+      <div class="essay-section">
+        <div class="essay-label">이어진 발자국</div>
+        <div class="essay-content" id="essay-content"></div>
+        <div class="author-row">
+          <span class="author-name" id="author-name">— </span>
+          <span class="likes-badge">
+            <span>♥</span>
+            <span id="likes-count">0</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-title">이 부스러기에 이어질<br>나의 이야기를 써보세요</div>
+      <div class="cta-sub">매주 새로운 문장에 나만의 50자를 이어 씁니다</div>
+      <a class="btn-store"
+         href="https://play.google.com/store/apps/details?id=com.grieenbi.kachbal">
+        📲 까치발 앱 설치하기 (무료)
+      </a>
+      <a class="btn-open" id="btn-app-open" href="#">
+        앱이 있다면 → 바로 열기
+      </a>
+    </div>
+
+    <div class="footer">
+      까치발은 매주 짧은 문장을 함께 이어 쓰는 릴레이 에세이 앱이에요.<br>
+      © 2026 Grieenbi
+    </div>
+  </div>
+
+  <!-- Firebase JS SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD51DmwNcK7p1FZCJ7C3v6tW6hTMiVUZQw",
+      authDomain: "kachbal-app.firebaseapp.com",
+      projectId: "kachbal-app",
+      storageBucket: "kachbal-app.firebasestorage.app",
+      messagingSenderId: "720335396552",
+      appId: "1:720335396552:web:ec429d8455b4ccb2e64ffd"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const essayId = params.get('id');
+
+    function show(id) {
+      ['loading', 'error', 'content'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.style.display = s === id ? (id === 'content' ? 'flex' : 'block') : 'none';
+      });
+    }
+
+    async function load() {
+      if (!essayId) { show('error'); return; }
+
+      try {
+        const essayDoc = await getDoc(doc(db, 'essays', essayId));
+        if (!essayDoc.exists()) { show('error'); return; }
+
+        const data = essayDoc.data();
+        const crumbId = data.crumbId || '';
+        const content = data.content || '';
+        const authorName = data.authorName || '익명의 이야기꾼';
+        const likes = data.likes || 0;
+
+        // 부스러기 텍스트 조회
+        let crumbText = '';
+        if (crumbId) {
+          const crumbDoc = await getDoc(doc(db, 'crumbs', crumbId));
+          if (crumbDoc.exists()) crumbText = crumbDoc.data().text || '';
+        }
+
+        document.getElementById('crumb-text').textContent = crumbText ? `"${crumbText}"` : '';
+        document.getElementById('essay-content').textContent = content;
+        document.getElementById('author-name').textContent = `— ${authorName}`;
+        document.getElementById('likes-count').textContent = likes;
+
+        const deepLink = `kachbal://essay?id=${essayId}`;
+        document.getElementById('btn-app-open').href = deepLink;
+
+        show('content');
+      } catch (e) {
+        console.error(e);
+        show('error');
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>
